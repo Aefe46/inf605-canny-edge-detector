@@ -8,3 +8,7 @@ Thumbs.db
 
 # raporlar Drive uzerinden teslim ediliyor
 docs/
+
+
+# Abiler .vscode'u eklemeyi unutmayın 2GB yüklüyor yoksa karşıya
+.vscode/
