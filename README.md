@@ -1,44 +1,51 @@
-# Canny Kenar Dedektörü
+# Canny Edge Detector
 
-INF605 Görüntü İşleme dersi, Grup 10 projesi.
+This is our Group 10 project for the INF605 Fundamentals of Image Processing course.
 
-Bu projede John Canny'nin 1986'da yayımladığı kenar bulma yöntemini Python ile yazıyoruz. Algoritmayı adım adım kurup sonuçlarımızı OpenCV'deki `cv2.Canny` ile karşılaştıracağız.
+Our goal is to implement the Canny edge detection algorithm step by step using Python. We are following John Canny's 1986 paper and will compare our results with OpenCV's `cv2.Canny`.
 
-Makale: J. Canny, "A computational approach to edge detection," IEEE TPAMI, vol. PAMI-8, no. 6, pp. 679-698, 1986. [doi:10.1109/TPAMI.1986.4767851](https://doi.org/10.1109/TPAMI.1986.4767851)
+## Algorithm Steps
 
-## Yöntemin adımları
+The Canny edge detector consists of four main steps:
 
-| # | Adım | Ne yapar? |
-|---|------|-----------|
-| 1 | Gauss yumuşatma | Gürültüyü bastırır, sahte kenarları azaltır |
-| 2 | Gradyan hesabı | Her pikselde kenarın şiddetini ve yönünü bulur |
-| 3 | Non-maximum suppression | Kalın kenarları tek piksel genişliğe inceltir |
-| 4 | Histerezis eşikleme | İki eşikle güçlü kenarları tutar, zayıfları bağlantıya göre ekler |
+1. **Gaussian Smoothing:** Reduces noise in the image before detecting edges.
+2. **Gradient Calculation:** Uses Sobel filters to calculate the gradient magnitude and direction for each pixel.
+3. **Non-Maximum Suppression:** Removes pixels that are not local maxima along the gradient direction to make the edges thinner.
+4. **Hysteresis Thresholding:** Uses two thresholds to keep strong edges and connect relevant weak edges.
 
-## Klasörler
+The Gaussian smoothing, gradient calculation, and non-maximum suppression steps are implemented. The full pipeline is still in progress.
 
-```
-src/               Algoritma modülleri (gaussian.py, ...)
-notebooks/         Ana Jupyter notebook (canny.ipynb)
-images/            Test görüntüleri (cameraman, coins: skimage.data)
-requirements.txt   Gerekli paketler
-```
+## Project Structure
 
-## Çalıştırma
+- `src/gaussian.py` – Image loading and Gaussian smoothing
+- `src/gradient.py` – Gradient magnitude and direction calculation
+- `src/non_maximum_suppression.py` – Non-maximum suppression
+- `notebooks/canny.ipynb` – Main Jupyter notebook
+- `images/` – Test images
+- `requirements.txt` – Required Python packages
 
-```bash
-pip install -r requirements.txt
-jupyter notebook notebooks/
-```
+## Setup
 
-## Ekip
+Install the required packages:
 
-| Üye | GitHub |
-|-----|--------|
-| Emre Kayabaşı | [emrekayabs](https://github.com/emrekayabs) |
-| Celal Gürlek | [celalgurlek0](https://github.com/celalgurlek0) |
+`python -m pip install -r requirements.txt`
+
+To open the notebook:
+
+`jupyter notebook notebooks/canny.ipynb`
+
+## Team Members
+
+| Name | GitHub |
+|---|---|
 | Ahmet Efe Kazıcı | [Aefe46](https://github.com/Aefe46) |
+| Celal Gürlek | [celalgurlek0](https://github.com/celalgurlek0) |
+| Emre Kayabaşı | [emrekayabs](https://github.com/emrekayabs) |
 | Mücahid Eren Koç | [Eren1511](https://github.com/Eren1511) |
 | Kayra Görgeç | [kyr234](https://github.com/kyr234) |
 
-MIT lisansı altındadır, ayrıntılar için [LICENSE](LICENSE) dosyasına bakın.
+## Reference
+
+Canny, J. (1986). A computational approach to edge detection. *IEEE Transactions on Pattern Analysis and Machine Intelligence, PAMI-8*(6), 679–698.
+
+https://doi.org/10.1109/TPAMI.1986.4767851
