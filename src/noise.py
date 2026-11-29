@@ -1,17 +1,17 @@
-# Deneyler için görüntüye gürültü ekleme ve PSNR hesabı
+# Adding noise to an image and calculating PSNR for the experiments
 
 import numpy as np
 
 
 def add_gaussian_noise(img, std, seed=0):
     if std < 0:
-        raise ValueError("std negatif olamaz")
+        raise ValueError("std cannot be negative")
 
-    # aynı seed ile her çalıştırmada aynı gürültü çıksın
+    # the same seed gives the same noise on every run
     rng = np.random.default_rng(seed)
-    gurultu = rng.normal(0, std, img.shape)
+    noise = rng.normal(0, std, img.shape)
 
-    noisy = img.astype(np.float64) + gurultu
+    noisy = img.astype(np.float64) + noise
     noisy = np.clip(noisy, 0, 255)
 
     return noisy
@@ -19,7 +19,7 @@ def add_gaussian_noise(img, std, seed=0):
 
 def psnr(reference, img):
     if reference.shape != img.shape:
-        raise ValueError("iki görüntü aynı boyutta olmalı")
+        raise ValueError("both images must have the same size")
 
     mse = np.mean((reference.astype(np.float64) - img.astype(np.float64)) ** 2)
     if mse == 0:

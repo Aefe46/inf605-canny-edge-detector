@@ -1,15 +1,15 @@
-# Canny'nin 4. adımı: histerezis eşikleme
+# Step 4 of Canny: hysteresis thresholding
 
 import numpy as np
 
 
 def hysteresis_threshold(thin, low, high):
     if thin.ndim != 2:
-        raise ValueError("2 boyutlu bir dizi bekleniyor")
+        raise ValueError("a 2D array is expected")
     if low < 0 or high < 0:
-        raise ValueError("eşik değerleri negatif olamaz")
+        raise ValueError("thresholds cannot be negative")
     if low > high:
-        raise ValueError("low, high'dan büyük olamaz")
+        raise ValueError("low cannot be larger than high")
 
     height, width = thin.shape
 
@@ -21,13 +21,13 @@ def hysteresis_threshold(thin, low, high):
     edges = np.zeros((height, width), dtype=np.uint8)
     edges[strong] = 255
 
-    # güçlü piksellerden başlayıp onlara bağlı zayıf pikselleri takip ediyoruz
+    # start from the strong pixels and follow the weak pixels connected to them
     stack = list(zip(*np.nonzero(strong)))
 
     while len(stack) > 0:
         row, col = stack.pop()
 
-        # 8 komşuya bak
+        # check the 8 neighbors
         for dr in (-1, 0, 1):
             for dc in (-1, 0, 1):
                 r = row + dr

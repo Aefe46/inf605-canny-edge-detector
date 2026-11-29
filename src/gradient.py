@@ -1,12 +1,12 @@
-# Canny'nin 2. adımı: gradyan büyüklüğü ve yönünün hesaplanması
+# Step 2 of Canny: gradient magnitude and direction
 
 import cv2
 import numpy as np
 
 
 def sobel_kernels():
-    # Yatay ve dikey  yönde türev alan 3x3 Sobel çekirdekleri
-    # Sağ ve aşağı yönde pozitif kendileri
+    # 3x3 Sobel kernels for the horizontal and vertical derivatives
+    # kx is positive to the right, ky is positive downwards
     kx = np.array([
         [-1.0, 0.0, 1.0],
         [-2.0, 0.0, 2.0],
@@ -24,12 +24,12 @@ def sobel_kernels():
 
 def compute_gradient(smoothed):
     if smoothed.ndim != 2:
-        raise ValueError("2 boyutlu gri tonlamalı görüntü bekleniyor")
+        raise ValueError("a 2D grayscale image is expected")
 
     img_float = smoothed.astype(np.float64)
     kx, ky = sobel_kernels()
 
-    # Sınır piksellerinde yapay kenar oluşmaması için gaussian.py ile aynı yansıtma kullanılıyor
+    # same border mirroring as in gaussian.py, so the image border does not create fake edges
     gx = cv2.filter2D(img_float, -1, kx, borderType=cv2.BORDER_REFLECT_101)
     gy = cv2.filter2D(img_float, -1, ky, borderType=cv2.BORDER_REFLECT_101)
 
