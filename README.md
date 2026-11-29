@@ -2,37 +2,58 @@
 
 This is our Group 10 project for the INF605 Fundamentals of Image Processing course.
 
-Our goal is to implement the Canny edge detection algorithm step by step using Python. We are following John Canny's 1986 paper and will compare our results with OpenCV's `cv2.Canny`.
+We implement the Canny edge detector step by step in Python, based on John Canny's 1986 paper. We also study the effect of noise and smoothing, explore the detection–localization trade-off, and compare our results with OpenCV's `cv2.Canny`.
 
 ## Algorithm Steps
 
-The Canny edge detector consists of four main steps:
+Our implementation has four main stages:
 
-1. **Gaussian Smoothing:** Reduces noise in the image before detecting edges.
-2. **Gradient Calculation:** Uses Sobel filters to calculate the gradient magnitude and direction for each pixel.
-3. **Non-Maximum Suppression:** Removes pixels that are not local maxima along the gradient direction to make the edges thinner.
-4. **Hysteresis Thresholding:** Uses two thresholds to keep strong edges and connect relevant weak edges.
+1. **Gaussian smoothing:** Reduces noise before edge detection.
+2. **Gradient calculation:** Uses Sobel kernels to estimate the gradient magnitude and direction.
+3. **Non-maximum suppression:** Keeps local maxima along the gradient direction to make edges thinner.
+4. **Hysteresis thresholding:** Keeps strong edges and weak edges connected to them.
 
-The Gaussian smoothing, gradient calculation, and non-maximum suppression steps are implemented. The full pipeline is still in progress.
+All four stages are combined in `src/canny.py`. We use `cv2.Canny` only for comparison, not in our implementation.
 
 ## Project Structure
 
 - `src/gaussian.py` – Image loading and Gaussian smoothing
-- `src/gradient.py` – Gradient magnitude and direction calculation
+- `src/gradient.py` – Gradient magnitude and direction
 - `src/non_maximum_suppression.py` – Non-maximum suppression
-- `notebooks/canny.ipynb` – Main Jupyter notebook
-- `images/` – Test images
+- `src/hysteresis.py` – Hysteresis thresholding
+- `src/canny.py` – Complete Canny pipeline
+- `src/noise.py` – Gaussian noise and PSNR calculation
+- `src/experiments.py` – One-dimensional detection and localization experiment
+- `src/comparison.py` – Edge-map comparison helpers
+- `notebooks/canny.ipynb` – Explanations, tests, experiments, and visualizations
+- `images/` – Grayscale test images
 - `requirements.txt` – Required Python packages
 
 ## Setup
 
 Install the required packages:
 
-`python -m pip install -r requirements.txt`
+```bash
+python -m pip install -r requirements.txt
+```
 
-To open the notebook:
+Open the notebook from the project folder:
 
-`jupyter notebook notebooks/canny.ipynb`
+```bash
+jupyter notebook notebooks/canny.ipynb
+```
+
+You can also use the Canny function directly:
+
+```python
+from src.gaussian import load_image
+from src.canny import canny
+
+image = load_image("images/cameraman.png")
+edges = canny(image, sigma=1, low=50, high=100)
+```
+
+The input must be a grayscale image. The result is a `uint8` edge map with values 0 and 255. The thresholds refer to Sobel gradient magnitudes, which are not normalized to the 0–255 range.
 
 ## Team Members
 
