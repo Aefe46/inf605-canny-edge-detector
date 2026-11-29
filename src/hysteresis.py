@@ -13,8 +13,10 @@ def hysteresis_threshold(thin, low, high):
 
     height, width = thin.shape
 
-    strong = thin >= high
-    weak = (thin >= low) & (thin < high)
+    # Zero means background after NMS, even when low is zero.
+    candidates = thin > 0
+    strong = candidates & (thin >= high)
+    weak = candidates & (thin >= low) & (thin < high)
 
     edges = np.zeros((height, width), dtype=np.uint8)
     edges[strong] = 255
